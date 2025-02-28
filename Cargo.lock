@@ -762,6 +762,7 @@ checksum = "07e28edb80900c19c28f1072f2e8aeca7fa06b23cd4169cefe1af5aa3260783f"
 [[package]]
 name = "googleplay-protobuf"
 version = "3.0.0"
+source = "git+ssh://git@gitlab.secpriv.tuwien.ac.at/secpriv/systemsec/code/rs-google-play-fork.git#75305a6822e3983562ef08e2b531a04eb85c8ec0"
 dependencies = [
  "prost",
  "prost-build",
@@ -770,6 +771,7 @@ dependencies = [
 [[package]]
 name = "gpapi"
 version = "6.0.0"
+source = "git+ssh://git@gitlab.secpriv.tuwien.ac.at/secpriv/systemsec/code/rs-google-play-fork.git#75305a6822e3983562ef08e2b531a04eb85c8ec0"
 dependencies = [
  "bincode",
  "bytes",

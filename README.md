@@ -1,3 +1,21 @@
+# fork of apkeep 
+
+- supports downloading dexmetadata files for cloud profiles
+- depends on [rs-google-apis-fork](https://gitlab.secpriv.tuwien.ac.at/secpriv/systemsec/code/rs-google-play-fork)
+    - local dev setup is funky
+- if you use this don't forget to `--release`
+
+```
+cargo run -- \
+		-a com.keylesspalace.tusky \
+		-d google-play \
+		-e somecoolmailthatstotallyreal@gmail.com \
+		-t 'aas_et...' \
+		-o split_apk=true,include_dexmetadata=true \
+		output_directory/
+```
+
+
 <!--- `README.md` is automatically generated from the rustdoc using [`cargo-readme`](https://crates.io/crates/cargo-readme). -->
 # `apkeep` - A command-line tool for downloading APK files from various sources
 
