@@ -14,7 +14,7 @@ reqwest = { version = "0.12", features = ["stream"] }
 futures-util = { version = "0.3", features = ["io"] }
 regex = "1.11"
 clap = { version = "4", features = ["derive"] }
-gpapi = "5"
+gpapi = "6"
 tokio-dl-stream-to-disk = { version = "1", features = ["sha256sum"] }
 tempfile = "3"
 dirs = "6"
@@ -31,6 +31,10 @@ hex = "0.4"
 configparser = "3"
 serde = { version = "1", features = ["derive"] }
 indicatif = "0.17"
+
+[patch.crates-io]
+gpapi = { path = "../rs-google-play/gpapi" }
+googleplay-protobuf = { path = "../rs-google-play/googleplay-protobuf" }
 
 [build-dependencies]
 clap = { version = "4", features = ["derive"] }

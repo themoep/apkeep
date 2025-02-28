@@ -761,9 +761,7 @@ checksum = "07e28edb80900c19c28f1072f2e8aeca7fa06b23cd4169cefe1af5aa3260783f"
 
 [[package]]
 name = "googleplay-protobuf"
-version = "2.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "14f081ef352e2c0ada44c41c590e2df0555c99ff8cfa818244728a46f8aa781c"
+version = "3.0.0"
 dependencies = [
  "prost",
  "prost-build",
@@ -771,9 +769,7 @@ dependencies = [
 
 [[package]]
 name = "gpapi"
-version = "5.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "517030b33e92df94a13855f13d17f05e2b29ff597136ecf3f11524eab13ea3b4"
+version = "6.0.0"
 dependencies = [
  "bincode",
  "bytes",
