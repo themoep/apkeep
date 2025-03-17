@@ -33,7 +33,10 @@ pub async fn download_apps(
         Some(val) if val == "1" || val.to_lowercase() == "true" => true,
         _ => false,
     };
-    let mut gpa = Gpapi::new(device, email);
+    let mut gpa = match options.remove("device_properties") {
+        Some(val) => Gpapi::with_extra_device_properties(device, email, Path::new(&val)),
+        _ => Gpapi::new(device, email),
+    };
 
     if let Some(locale) = options.remove("locale") {
         gpa.set_locale(locale);

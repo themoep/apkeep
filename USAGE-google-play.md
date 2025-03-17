@@ -26,6 +26,12 @@ This will use a default device configuration of `px_7a`, a timezone of `UTC`, an
 apkeep -a com.instagram.android -d google-play -o device=ad_g3_pro -e 'someone@gmail.com' -t some_aas_token .
 ```
 
+To specify a device profile from a custom device.properties file, also use the `-o` option:
+
+```shell
+apkeep -a com.instagram.android -d google-play -o device=custom_px_8,device_properties=./device.properties -e 'someone@gmail.com' -t some_aas_token .
+```
+
 Available devices are specified [here](https://github.com/EFForg/rs-google-play/blob/master/gpapi/device.properties).
 
 Likewise, a separate timezone or locale can also be specified:
@@ -43,6 +49,7 @@ apkeep -a hk.easyvan.app.client -d google-play -o split_apk=true -e 'someone@gma
 A full list of options:
 
 * `device`: specify a device profile as described above
+* `device_properties`: filename to parse for custom device profiles
 * `locale`: specify a locale
 * `split_apk`: when set to `1` or `true`, attempts to download a [split APK](https://developer.android.com/studio/build/configure-apk-splits)
 * `include_additional_files`: when set to `1` or `true`, attempts to download any [additional `obb` expansion files](https://developer.android.com/google/play/expansion-files) for the app
