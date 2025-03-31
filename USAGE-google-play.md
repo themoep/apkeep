@@ -2,7 +2,7 @@ To download directly from the Google Play Store, first you'll have to obtain an 
 
 - Opening the browser debugging console on `Network` tab
 - Logging in
-- If the "Google Terms of Services" pop up, click `I agree` (it can hang up on this step but it's not important)
+- If the "Google Terms of Services" pop up, click `I agree` (it can hang up on this step, but it's not important)
 - Select the last request from `accounts.google.com` in the `Network` tab
 - Select the `Cookies` tab of this request
 - One of the response cookie is `oauth_token`
@@ -54,6 +54,7 @@ A full list of options:
 * `split_apk`: when set to `1` or `true`, attempts to download a [split APK](https://developer.android.com/studio/build/configure-apk-splits)
 * `include_additional_files`: when set to `1` or `true`, attempts to download any [additional `obb` expansion files](https://developer.android.com/google/play/expansion-files) for the app
 * `include_dexmetadata`: when set to `1` or `true`, attempts to download the DexMetadata (dm) file for the app, which contains the apps' cloud profile.
+* `always_appid_dir`: always create a subdirectory named after the app-ID containing all downloaded files, even if only a single apk is downloaded.
 
 If you prefer not to provide your credentials on the command line, you can specify them in a config file named `apkeep.ini`.  This config file may have to be created, and must be located in the user config directory under the subpath `apkeep`.  Usually on Linux systems this will be `~/.config/apkeep/apkeep.ini`.  In this file specify your email and/or AAS token:
 
