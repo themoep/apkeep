@@ -10,6 +10,16 @@ use tokio::time::{sleep, Duration as TokioDuration};
 
 use crate::util::progress_bar::progress_wrapper;
 
+pub fn printerr(msg: String, mp_log: &MultiProgress) {
+    // hacky wrapper for mp_log.println as it does not print if not attached to a tty, such as when redirecting output to files for detailed debugging..
+    // TODO spin out to other store implementation as well as util
+    if mp_log.is_hidden() {
+        println!("{}", msg);
+    } else {
+        mp_log.println(msg).unwrap();
+    }
+}
+
 pub async fn download_apps(
     apps: Vec<(String, Option<String>)>,
     parallel: usize,
@@ -61,17 +71,17 @@ pub async fn download_apps(
                                 std::process::exit(1);
                             }
                             println!("Google Play Terms of Service accepted.");
-                        },
+                        }
                         _ => {
                             eprintln!("Could not accept Google Play Terms of Service");
                             std::process::exit(1);
-                        },
+                        }
                     }
                 } else {
                     println!("{}\nPlease read the ToS here: https://play.google.com/about/play-terms/index.html\nIf you accept, please pass the --accept-tos flag.", err);
                     std::process::exit(1);
                 }
-            },
+            }
             _ => {
                 eprintln!("Could not log in to Google Play.  Please check your credentials and try again later. {}", err);
                 std::process::exit(1);
@@ -99,27 +109,27 @@ pub async fn download_apps(
                     match gpa.download(&app_id, None, split_apk, dexmetadata_if_available, include_additional_files, Path::new(outpath), always_appid_dir, Some(&progress_wrapper(mp_dl1))).await {
                         Ok(_) => mp_log.suspend(|| println!("{} downloaded successfully!", app_id)),
                         Err(err) if matches!(err.kind(), GpapiErrorKind::FileExists) => {
-                            mp_log.println(format!("File already exists for {}. Skipping...", app_id)).unwrap();
+                            printerr(format!("File already exists for {}. Skipping...", app_id), &mp_log);
                         }
                         Err(err) if matches!(err.kind(), GpapiErrorKind::DirectoryExists) => {
-                            mp_log.println(format!("Split APK directory already exists for {}. Skipping...", app_id)).unwrap();
+                            printerr(format!("Split APK directory already exists for {}. Skipping...", app_id), &mp_log);
                         }
                         Err(err) if matches!(err.kind(), GpapiErrorKind::InvalidApp) => {
-                            mp_log.println(format!("Invalid app response for {}. Skipping...", app_id)).unwrap();
+                            printerr(format!("Invalid app response for {}. Skipping...", app_id), &mp_log);
                         }
                         Err(err) if matches!(err.kind(), GpapiErrorKind::PermissionDenied) => {
-                            mp_log.println(format!("Permission denied when attempting to write file for {}. Skipping...", app_id)).unwrap();
+                            printerr(format!("Permission denied when attempting to write file for {}. Skipping...", app_id), &mp_log);
                         }
                         Err(_) => {
-                            mp_log.println(format!("An error has occurred attempting to download {}.  Retry #1...", app_id)).unwrap();
+                            printerr(format!("An error has occurred attempting to download {}.  Retry #1...", app_id), &mp_log);
                             match gpa.download(&app_id, None, split_apk, dexmetadata_if_available, include_additional_files, Path::new(outpath), always_appid_dir, Some(&progress_wrapper(mp_dl2))).await {
                                 Ok(_) => mp_log.suspend(|| println!("{} downloaded successfully!", app_id)),
                                 Err(_) => {
-                                    mp_log.println(format!("An error has occurred attempting to download {}.  Retry #2...", app_id)).unwrap();
+                                    printerr(format!("An error has occurred attempting to download {}.  Retry #2...", app_id), &mp_log);
                                     match gpa.download(&app_id, None, split_apk, dexmetadata_if_available, include_additional_files, Path::new(outpath), always_appid_dir, Some(&progress_wrapper(mp_dl3))).await {
                                         Ok(_) => mp_log.suspend(|| println!("{} downloaded successfully!", app_id)),
                                         Err(_) => {
-                                            mp_log.println(format!("An error has occurred attempting to download {}. Skipping...", app_id)).unwrap();
+                                            printerr(format!("An error has occurred attempting to download {}. Skipping...", app_id), &mp_log);
                                         }
                                     }
                                 }
@@ -127,25 +137,21 @@ pub async fn download_apps(
                         }
                     }
                 } else {
-                    mp_log.println(format!("Specific versions can not be downloaded from Google Play ({}@{}). Skipping...", app_id, app_version.unwrap())).unwrap();
+                    printerr(format!("Specific versions can not be downloaded from Google Play ({}@{}). Skipping...", app_id, app_version.unwrap()), &mp_log);
                 }
             }
         })
     ).buffer_unordered(parallel).collect::<Vec<()>>().await;
 }
 
-pub async fn request_aas_token(
-    email: &str,
-    oauth_token: &str,
-    mut options: HashMap<&str, &str>,
-) {
+pub async fn request_aas_token(email: &str, oauth_token: &str, mut options: HashMap<&str, &str>) {
     let device = options.remove("device").unwrap_or("px_7a");
     let mut api = Gpapi::new(device, email);
     match api.request_aas_token(oauth_token).await {
         Ok(()) => {
             let aas_token = api.get_aas_token().unwrap();
             println!("AAS Token: {}", aas_token);
-        },
+        }
         Err(_) => {
             println!("Error: was not able to retrieve AAS token with the provided OAuth token. Please provide new OAuth token and try again.");
         }
